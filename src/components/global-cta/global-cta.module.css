@@ -1,0 +1,223 @@
+.section {
+  padding: 54px max(24px, calc((100vw - 1360px) / 2)) 0;
+  background: var(--c2-bg-base);
+  color: #fff;
+  margin-block-end: 64px;
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 440px;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 42px;
+  padding: clamp(42px, 6vw, 84px);
+  background: linear-gradient(112deg, #ff4c9d 0%, #f22a88 48%, #6337bc 100%);
+}
+.panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 72px,
+    rgb(255 255 255 / 10%) 73px 75px,
+    transparent 76px 148px
+  );
+  content: "";
+}
+.copy {
+  z-index: 1;
+  align-self: center;
+  max-width: 570px;
+}
+.eyebrow {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 10px 17px;
+  background: #fff6ee;
+  color: #e0156f;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+.copy h2 {
+  margin: 24px 0 16px;
+  font-size: clamp(44px, 5vw, 70px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -2px;
+}
+.copy h2 span {
+  color: #fff6ee;
+}
+.copy p {
+  max-width: 480px;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.65;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 28px;
+}
+.actions :global(.c2-button) {
+  min-height: 54px;
+}
+.actions :global(.button--secondary) {
+  border-color: rgb(255 255 255 / 75%);
+  color: #fff;
+}
+.art {
+  position: relative;
+  min-height: 320px;
+}
+.art img {
+  object-fit: contain;
+}
+.kettlebell {
+  inset-inline-start: -30% !important;
+  inset-block-start: 0 !important;
+  width: 40% !important;
+  height: 55% !important;
+  filter: drop-shadow(0 16px 22px rgb(20 10 36 / 28%));
+  transform: rotate(-12deg);
+}
+.glove {
+  inset-inline-end: 0 !important;
+  inset-block-end: -10% !important;
+  inset-block-start: auto !important;
+  width: 84% !important;
+  height: 105% !important;
+  filter: drop-shadow(0 24px 26px rgb(20 10 36 / 3));
+  transform: rotate(-9deg);
+}
+.burst {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 4%;
+  display: grid;
+  width: 98px;
+  aspect-ratio: 1;
+  place-content: center;
+  background: #ff2483;
+  clip-path: polygon(
+    50% 0%,
+    60% 12%,
+    74% 4%,
+    78% 19%,
+    94% 20%,
+    88% 35%,
+    100% 50%,
+    88% 62%,
+    96% 78%,
+    80% 81%,
+    77% 97%,
+    62% 89%,
+    50% 100%,
+    38% 88%,
+    22% 96%,
+    19% 80%,
+    3% 77%,
+    11% 62%,
+    0 50%,
+    11% 38%,
+    3% 22%,
+    20% 19%,
+    23% 3%,
+    38% 11%
+  );
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.05;
+  rotate: 9deg;
+}
+[data-locale="ar"] .panel {
+  grid-template-columns: 1fr 1fr;
+  direction: rtl;
+}
+[data-locale="ar"] .copy {
+  text-align: start;
+}
+[data-locale="ar"] .copy h2 {
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+[data-locale="ar"] .actions {
+  justify-content: flex-start;
+}
+[data-locale="ar"] .actions :global(.button--dark) span {
+  rotate: 180deg;
+}
+[data-locale="ar"] .kettlebell {
+  inset-inline-start: auto !important;
+  inset-inline-end: 0 !important;
+  transform: rotate(12deg);
+}
+[data-locale="ar"] .glove {
+  inset-inline-end: auto !important;
+  inset-inline-start: 0 !important;
+  transform: rotate(9deg);
+}
+[data-locale="ar"] .burst {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+@media (max-width: 767px) {
+  .section {
+    padding: 30px 16px 0;
+  }
+  .panel {
+    min-height: 600px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 260px;
+    border-radius: 28px;
+    padding: 32px 26px 18px;
+  }
+  .copy h2 {
+    font-size: 44px;
+    margin-block: 18px 12px;
+  }
+  .copy p {
+    font-size: 15px;
+  }
+  .actions {
+    gap: 9px;
+    margin-block-start: 20px;
+  }
+  .actions :global(.c2-button) {
+    min-height: 48px;
+    padding: 13px 17px;
+    font-size: 13px;
+  }
+  .art {
+    min-height: 260px;
+  }
+  .kettlebell {
+    width: 31% !important;
+    height: 50% !important;
+  }
+  .glove {
+    width: 76% !important;
+    height: 100% !important;
+  }
+  .burst {
+    width: 75px;
+    font-size: 11px;
+    inset-block-start: 2%;
+  }
+  [data-locale="ar"] .panel {
+    grid-template-rows: auto 260px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art img {
+    transition: none;
+  }
+}

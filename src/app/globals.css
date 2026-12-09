@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik-arabic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face { font-family:"Caveat Brush"; src:url("/fonts/caveat-brush-regular.woff2") format("woff2"); font-style:normal; font-weight:400; font-display:swap; }
+@font-face {
+  font-family: "Marhey";
+  src: url("/fonts/marhey-arabic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Marhey";
+  src: url("/fonts/marhey-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root,:root[data-theme="light"] {
+  color-scheme: light;
+  --c2-bg-base:#fff6ee; --c2-bg-surface:#fff; --c2-bg-elevated:#f6eadf; --c2-bg-inverse:#140a24;
+  --c2-text-primary:#140a24; --c2-text-secondary:#4b3a63; --c2-text-muted:#7a6a8e; --c2-text-inverse:#fff6ee;
+  --c2-accent-orange:#c8125f; --c2-accent-pink:#e0156f; --c2-accent-violet:#4f2d9e; --c2-accent-on:#fff; --c2-accent-text:#c8125f;
+  --c2-border-subtle:#eadccd; --c2-border-strong:#d6c3b0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c2-bg-base:#140a24; --c2-bg-surface:#1e1033; --c2-bg-elevated:#2a1847; --c2-bg-inverse:#fff6ee;
+  --c2-text-primary:#fff6ee; --c2-text-secondary:#cfc3e0; --c2-text-muted:#8e7fa8; --c2-text-inverse:#140a24;
+  --c2-accent-orange:#ff5ba3; --c2-accent-pink:#ff2e88; --c2-accent-violet:#5a36b8; --c2-accent-on:#fff; --c2-accent-text:#ff5ba3;
+  --c2-border-subtle:#2e1d48; --c2-border-strong:#4a3468;
+}
+
+:root {
+  --c2-font-rubik:"Rubik",Arial,sans-serif; --c2-font-display-en:"Caveat Brush","Rubik",cursive; --c2-font-display-ar:"Marhey","Rubik",sans-serif; --c2-font-display:var(--c2-font-display-en);
+  --c2-radius-pill:999px; --c2-button-padding-block:17px; --c2-button-padding-inline:28px; --c2-button-icon-gap:10px;
+}
+
+@theme inline {
+  --color-background:var(--c2-bg-base); --color-surface:var(--c2-bg-surface); --color-elevated:var(--c2-bg-elevated);
+  --color-foreground:var(--c2-text-primary); --color-secondary:var(--c2-text-secondary); --color-muted:var(--c2-text-muted);
+  --color-accent:var(--c2-accent-orange); --color-accent-pink:var(--c2-accent-pink); --color-accent-violet:var(--c2-accent-violet);
+  --color-border-subtle:var(--c2-border-subtle); --color-border-strong:var(--c2-border-strong);
+  --font-sans:var(--c2-font-rubik); --font-display-en:var(--c2-font-display-en); --font-display-ar:var(--c2-font-display-ar); --font-display:var(--c2-font-display);
+  --radius-pill:var(--c2-radius-pill);
+}
+
+*,*::before,*::after { box-sizing:border-box; }
+html { min-height:100%; background:var(--c2-bg-base); }
+body { min-height:100vh; margin:0; background:var(--c2-bg-base); color:var(--c2-text-primary); font-family:var(--c2-font-rubik); text-align:start; transition:background-color 180ms ease,color 180ms ease; }
+button,input,textarea,select { font:inherit; }
+button { color:inherit; }
+:focus-visible { outline:2px solid var(--c2-accent-orange); outline-offset:3px; }
+
+.c2-button {
+  display:inline-flex; min-height:53px; align-items:center; justify-content:center; gap:var(--c2-button-icon-gap);
+  border:0; border-radius:var(--c2-radius-pill); padding:var(--c2-button-padding-block) var(--c2-button-padding-inline);
+  font-family:var(--c2-font-rubik); font-size:16px; font-weight:600; line-height:1.2; text-decoration:none; cursor:pointer;
+  transition:background-color 180ms ease,border-color 180ms ease,background-position 260ms ease,box-shadow 220ms ease,transform 180ms ease;
+}
+.c2-button__icon { display:inline-flex; flex:none; align-items:center; justify-content:center; }
+.button--primary { background:linear-gradient(90deg,var(--c2-accent-orange) 0%,var(--c2-accent-pink) 55%,var(--c2-accent-violet) 100%); background-size:200% 100%; background-position:0% 50%; color:var(--c2-accent-on); }
+.button--primary:hover,.button--primary:focus-visible { background-position:100% 50%; box-shadow:0 12px 30px color-mix(in srgb,var(--c2-accent-pink) 42%,transparent); transform:translateY(-2px); }
+.button--secondary { border:1.5px solid var(--c2-border-strong); background:transparent; color:var(--c2-text-primary); }
+.button--secondary:hover { border-color:var(--c2-accent-pink); background:var(--c2-bg-elevated); }
+.button--ghost { min-height:35px; padding:8px 4px; background:transparent; color:var(--c2-text-primary); }
+.button--ghost:hover { color:var(--c2-accent-text); }
+.button--dark { border:1px solid #fff6ed; background:#140a24; color:#fff6ee; }
+.button--dark:hover { background:#291745; }
+.c2-riyal-symbol {
+  display: inline-block;
+  width: var(--c2-riyal-width, 17px);
+  height: var(--c2-riyal-height, 19px);
+  flex: none;
+  background-color: var(--c2-riyal-color, currentColor);
+  -webkit-mask: url("/brand/riyal.svg") center / contain no-repeat;
+  mask: url("/brand/riyal.svg") center / contain no-repeat;
+}
+[data-locale="ar"] { --c2-font-display:var(--c2-font-display-ar); }
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}

@@ -1,0 +1,996 @@
+.cinematic {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  min-height: 100vh;
+  margin-top: -104px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c2-bg-base);
+  color: var(--c2-text-primary);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--c2-bg-base);
+  background-image:
+    radial-gradient(
+      ellipse at 83% 18%,
+      color-mix(in srgb, var(--c2-accent-violet) 66%, transparent),
+      transparent 39%
+    ),
+    radial-gradient(
+      ellipse at 7% 62%,
+      color-mix(in srgb, var(--c2-accent-pink) 88%, transparent),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 94% 66%,
+      color-mix(in srgb, var(--c2-accent-pink) 80%, transparent),
+      transparent 34%
+    );
+  transition:
+    background-image 900ms ease,
+    background-color 500ms ease;
+}
+
+.backdrop[data-scene="1"] {
+  background-image:
+    radial-gradient(
+      ellipse at 46% 5%,
+      color-mix(in srgb, var(--c2-accent-pink) 94%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 100% 40%,
+      color-mix(in srgb, var(--c2-accent-violet) 74%, transparent),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 5% 92%,
+      color-mix(in srgb, var(--c2-accent-pink) 88%, transparent),
+      transparent 37%
+    );
+}
+.backdrop[data-scene="2"] {
+  background-image:
+    radial-gradient(
+      ellipse at 2% 41%,
+      color-mix(in srgb, var(--c2-accent-violet) 96%, transparent),
+      transparent 41%
+    ),
+    radial-gradient(
+      ellipse at 70% 3%,
+      color-mix(in srgb, var(--c2-accent-pink) 92%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 92% 89%,
+      color-mix(in srgb, var(--c2-accent-pink) 82%, transparent),
+      transparent 35%
+    );
+}
+.backdrop[data-scene="3"] {
+  background-image:
+    radial-gradient(
+      ellipse at 10% 5%,
+      color-mix(in srgb, var(--c2-accent-pink) 96%, transparent),
+      transparent 37%
+    ),
+    radial-gradient(
+      ellipse at 94% 23%,
+      color-mix(in srgb, var(--c2-accent-violet) 82%, transparent),
+      transparent 39%
+    ),
+    radial-gradient(
+      ellipse at 41% 96%,
+      color-mix(in srgb, var(--c2-accent-pink) 90%, transparent),
+      transparent 40%
+    );
+}
+.backdrop[data-scene="4"] {
+  background-image:
+    radial-gradient(
+      ellipse at 47% -8%,
+      color-mix(in srgb, var(--c2-accent-pink) 96%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 0% 84%,
+      color-mix(in srgb, var(--c2-accent-violet) 88%, transparent),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 95% 65%,
+      color-mix(in srgb, var(--c2-accent-pink) 93%, transparent),
+      transparent 41%
+    );
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.giantWord {
+  position: absolute;
+  z-index: 0;
+  top: 20%;
+  left: 50%;
+  margin: 0;
+  color: var(--c2-accent-pink);
+  background: linear-gradient(
+    100deg,
+    var(--c2-accent-pink),
+    var(--c2-accent-orange) 47%,
+    var(--c2-accent-violet)
+  );
+  background-clip: text;
+  font-family: var(--c2-font-rubik);
+  font-size: clamp(100px, 15.3vw, 190px);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 0.93;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-text-fill-color: transparent;
+  transform: translateX(-50%);
+  animation: word-enter 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:global([dir="rtl"]) .giantWord {
+  transform: translateX(-50%);
+  letter-spacing: -0.02em;
+}
+:global([data-locale="ar"]) .giantWord {
+  font-family: var(--c2-font-rubik);
+  letter-spacing: 0;
+}
+.storyLine {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  color: var(--c2-accent-text);
+  font-family: var(--c2-font-display-en);
+  font-size: clamp(32px, 3.5vw, 50px);
+  line-height: 1.1;
+  white-space: nowrap;
+  animation: caption-enter 800ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+:global([dir="rtl"]) .storyLine {
+  font-family: var(--c2-font-display-ar);
+  font-size: clamp(26px, 2.7vw, 40px);
+}
+.athlete {
+  position: absolute;
+  z-index: 2;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  animation: athlete-arrive 1.2s cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+.sparkles {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+.sparkles svg {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: var(--c2-accent-pink);
+  animation: sparkle-wander 4.6s ease-in-out infinite;
+}
+.sparkles svg:nth-child(1) {
+  top: 9%;
+  left: 36%;
+  width: 30px;
+  height: 30px;
+}
+.sparkles svg:nth-child(2) {
+  top: 29%;
+  right: 15%;
+  width: 17px;
+  height: 17px;
+  animation-delay: -1.2s;
+}
+.sparkles svg:nth-child(3) {
+  top: 63%;
+  left: 30%;
+  width: 18px;
+  height: 18px;
+  animation-delay: -2.1s;
+}
+.sparkles svg:nth-child(4) {
+  top: 77%;
+  right: 7%;
+  width: 14px;
+  height: 14px;
+  animation-delay: -3.3s;
+}
+
+.stage[data-scene="0"] .giantWord {
+  top: 21%;
+}
+.stage[data-scene="0"] .storyLine {
+  top: 54%;
+  left: 12.5%;
+  transform: rotate(-4deg);
+}
+.stage[data-scene="0"] .athlete {
+  top: 33.3%;
+  left: 50%;
+  width: min(30vw, 420px);
+  transform: translateX(-50%);
+}
+
+.stage[data-scene="1"] .giantWord {
+  top: 21%;
+  opacity: 0.46;
+}
+.stage[data-scene="1"] .storyLine {
+  top: 76%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+}
+.stage[data-scene="1"] .athlete {
+  top: 27.8%;
+  left: 50%;
+  width: min(24vw, 336px);
+  transform: translateX(-50%);
+}
+
+.stage[data-scene="2"] .giantWord {
+  top: 21%;
+}
+.stage[data-scene="2"] .storyLine {
+  top: 85%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+}
+.stage[data-scene="2"] .athlete {
+  top: 36.7%;
+  left: 7.6%;
+  width: min(25.5vw, 357px);
+  transform: none;
+}
+
+.stage[data-scene="3"] .giantWord {
+  top: 21%;
+}
+.stage[data-scene="3"] .storyLine {
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+}
+.stage[data-scene="3"] .athlete {
+  top: 33.3%;
+  right: 7.5%;
+  width: min(27vw, 378px);
+  transform: none;
+}
+
+.stage[data-scene="4"] .giantWord {
+  top: 20%;
+}
+.stage[data-scene="4"] .storyLine {
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%) rotate(4deg);
+}
+.stage[data-scene="4"] .athlete {
+  top: 50%;
+  left: 50%;
+  width: min(20.5vw, 386px);
+  transform: translateX(-50%);
+}
+
+:global([dir="rtl"]) .stage[data-scene="0"] .storyLine {
+  left: auto;
+  right: 12.5%;
+}
+:global([dir="rtl"]) .stage[data-scene="2"] .athlete {
+  left: auto;
+  right: 7.6%;
+}
+:global([dir="rtl"]) .stage[data-scene="3"] .athlete {
+  right: auto;
+  left: 7.5%;
+}
+
+.polaroids {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+.polaroid {
+  position: absolute;
+  width: clamp(190px, 19.2vw, 276px);
+  margin: 0;
+  padding: 12px 12px 17px;
+  background: #fff6ee;
+  color: #140a24;
+  box-shadow: 0 16px 30px rgb(8 0 20 / 28%);
+  animation: polaroid-burst 900ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(180ms + var(--card-index) * 90ms) both;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.polaroid figcaption {
+  padding-top: 8px;
+  font-family: var(--c2-font-display-en);
+  font-size: clamp(17px, 1.7vw, 24px);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+:global([data-locale="ar"]) .polaroid figcaption {
+  font-family: var(--c2-font-display-ar);
+  font-size: clamp(14px, 1.4vw, 20px);
+}
+.polaroid1 {
+  --card-index: 0;
+  top: 14%;
+  left: 9%;
+  transform: rotate(9deg);
+}
+.polaroid2 {
+  --card-index: 1;
+  top: 14%;
+  right: 9%;
+  transform: rotate(-8deg);
+}
+.polaroid3 {
+  --card-index: 2;
+  bottom: 14%;
+  left: 10%;
+  transform: rotate(-7deg);
+}
+.polaroid4 {
+  --card-index: 3;
+  right: 9%;
+  bottom: 14%;
+  transform: rotate(7deg);
+}
+:global([dir="rtl"]) .polaroid1 {
+  left: auto;
+  right: 9%;
+  transform: rotate(-9deg);
+}
+:global([dir="rtl"]) .polaroid2 {
+  right: auto;
+  left: 9%;
+  transform: rotate(8deg);
+}
+:global([dir="rtl"]) .polaroid3 {
+  left: auto;
+  right: 10%;
+  transform: rotate(7deg);
+}
+:global([dir="rtl"]) .polaroid4 {
+  right: auto;
+  left: 9%;
+  transform: rotate(-7deg);
+}
+
+/* C2 Arabic story compositions are authored independently from the English layouts. */
+.cinematic[data-locale="ar"] .backdrop[data-scene="0"] {
+  background-image:
+    radial-gradient(
+      ellipse at 3% 29%,
+      color-mix(in srgb, var(--c2-accent-violet) 92%, transparent),
+      transparent 39%
+    ),
+    radial-gradient(
+      ellipse at 12% 70%,
+      color-mix(in srgb, var(--c2-accent-pink) 88%, transparent),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 91% 68%,
+      color-mix(in srgb, var(--c2-accent-pink) 92%, transparent),
+      transparent 38%
+    );
+}
+.cinematic[data-locale="ar"] .backdrop[data-scene="1"] {
+  background-image:
+    radial-gradient(
+      ellipse at 75% 3%,
+      color-mix(in srgb, var(--c2-accent-pink) 96%, transparent),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 6% 35%,
+      color-mix(in srgb, var(--c2-accent-violet) 94%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 39% 87%,
+      color-mix(in srgb, var(--c2-accent-pink) 82%, transparent),
+      transparent 39%
+    );
+}
+.cinematic[data-locale="ar"] .backdrop[data-scene="2"] {
+  background-image:
+    radial-gradient(
+      ellipse at 7% 22%,
+      color-mix(in srgb, var(--c2-accent-pink) 95%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 89% 31%,
+      color-mix(in srgb, var(--c2-accent-violet) 95%, transparent),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 20% 84%,
+      color-mix(in srgb, var(--c2-accent-pink) 84%, transparent),
+      transparent 38%
+    );
+}
+.cinematic[data-locale="ar"] .backdrop[data-scene="3"] {
+  background-image:
+    radial-gradient(
+      ellipse at 17% 37%,
+      color-mix(in srgb, var(--c2-accent-violet) 96%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 91% 12%,
+      color-mix(in srgb, var(--c2-accent-pink) 96%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 58% 96%,
+      color-mix(in srgb, var(--c2-accent-pink) 84%, transparent),
+      transparent 39%
+    );
+}
+.cinematic[data-locale="ar"] .backdrop[data-scene="4"] {
+  background-image:
+    radial-gradient(
+      ellipse at 53% 8%,
+      color-mix(in srgb, var(--c2-accent-pink) 96%, transparent),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 4% 61%,
+      color-mix(in srgb, var(--c2-accent-pink) 87%, transparent),
+      transparent 39%
+    ),
+    radial-gradient(
+      ellipse at 91% 77%,
+      color-mix(in srgb, var(--c2-accent-violet) 96%, transparent),
+      transparent 42%
+    );
+}
+
+.cinematic[data-locale="ar"] .stage[data-scene="1"] .giantWord {
+  top: 24%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="0"] .athlete {
+  left: 55%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="1"] .athlete {
+  left: 55%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="2"] .giantWord {
+  top: 32%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="2"] .storyLine {
+  top: 82%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="2"] .classTickets {
+  top: 20%;
+  left: 8%;
+  right: auto;
+  width: min(420px, 32vw);
+}
+.cinematic[data-locale="ar"] .stage[data-scene="2"] .athlete {
+  top: 36%;
+  right: 5%;
+  width: min(29vw, 420px);
+}
+.cinematic[data-locale="ar"] .stage[data-scene="3"] .giantWord {
+  top: 21%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="3"] .storyLine {
+  top: 17%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="3"] .metric1 {
+  top: 23%;
+  right: 9%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="3"] .metric2 {
+  top: 45%;
+  right: 20%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="3"] .metric3 {
+  top: 67%;
+  right: 8%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="4"] .giantWord {
+  top: 17%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="4"] .storyLine {
+  top: 34%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="4"] .athlete {
+  left: 55%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="4"] .plan1 {
+  top: 41%;
+  right: 5%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="4"] .plan2 {
+  top: 24%;
+  left: 7%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="4"] .plan3 {
+  top: 63%;
+  left: 10%;
+}
+.cinematic[data-locale="ar"] .stage[data-scene="4"] .planJoin {
+  top: 45%;
+}
+
+.classTickets {
+  position: absolute;
+  z-index: 3;
+  top: 14%;
+  left: 42%;
+  display: flex;
+  width: min(480px, 38vw);
+  flex-direction: column;
+  gap: 21px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.classTickets li {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid color-mix(in srgb, var(--c2-border-strong) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c2-bg-surface) 90%, transparent);
+  box-shadow: 0 9px 22px rgb(8 0 20 / 18%);
+  color: var(--c2-text-primary);
+  animation: ticket-cascade 820ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(140ms + var(--ticket-index) * 115ms) both;
+}
+.classTickets li:nth-child(even) {
+  margin-inline-start: 40px;
+}
+.ticketDot {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--c2-accent-pink);
+}
+.classTickets li:nth-child(even) .ticketDot {
+  background: var(--c2-accent-violet);
+}
+.classTickets strong {
+  font-size: clamp(15px, 1.1vw, 18px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.classTickets small {
+  margin-inline-start: auto;
+  color: var(--c2-text-secondary);
+  font-size: clamp(12px, 0.85vw, 14px);
+  white-space: nowrap;
+}
+:global([dir="rtl"]) .classTickets {
+  left: auto;
+  right: 42%;
+}
+
+.metrics {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.metric {
+  position: absolute;
+  display: flex;
+  width: clamp(120px, 13.4vw, 192px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+  text-align: center;
+  box-shadow: 0 14px 25px rgb(8 0 20 / 17%);
+  animation: metric-pop 740ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(160ms + var(--metric-index) * 150ms) both;
+}
+.metric strong {
+  font-size: clamp(32px, 4.2vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+}
+.metric span {
+  margin-top: 7px;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 600;
+}
+.metric1 {
+  --metric-index: 0;
+  top: 20%;
+  left: 12.5%;
+  background: var(--c2-accent-pink);
+}
+.metric2 {
+  --metric-index: 1;
+  top: 36%;
+  left: 23%;
+  background: var(--c2-accent-violet);
+}
+.metric3 {
+  --metric-index: 2;
+  top: 51%;
+  left: 9%;
+  background: var(--c2-accent-pink);
+}
+:global([dir="rtl"]) .metric1 {
+  left: auto;
+  right: 12.5%;
+}
+:global([dir="rtl"]) .metric2 {
+  left: auto;
+  right: 23%;
+}
+:global([dir="rtl"]) .metric3 {
+  left: auto;
+  right: 9%;
+}
+
+.plans {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+.planCard {
+  position: absolute;
+  width: clamp(205px, 19vw, 276px);
+  min-height: 152px;
+  padding: 24px;
+  border: 1px solid var(--c2-border-strong);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c2-bg-surface) 95%, transparent);
+  box-shadow: 0 14px 25px rgb(8 0 20 / 20%);
+  animation: plan-float 850ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(140ms + var(--plan-index) * 135ms) both;
+}
+.planCard h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.planCard p {
+  margin: 7px 0 14px;
+  color: var(--c2-text-secondary);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.priceSymbol {
+  display: inline-flex;
+  align-items: center;
+}
+.priceSymbol :global(.c2-riyal-symbol) {
+  --c2-riyal-width: 21px;
+  --c2-riyal-height: 21px;
+  --c2-riyal-color: var(--c2-text-primary);
+}
+.price strong {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+}
+.price small {
+  color: var(--c2-text-secondary);
+  font-size: 11px;
+}
+.plan1 {
+  --plan-index: 0;
+  top: 27%;
+  left: 5.5%;
+  transform: rotate(6deg);
+}
+.plan2 {
+  --plan-index: 1;
+  top: 18%;
+  right: 7%;
+  border-color: transparent;
+  background: var(--c2-accent-pink);
+  color: var(--c2-accent-on);
+  transform: rotate(-7deg);
+}
+.plan2 p,
+.plan2 .price small {
+  color: color-mix(in srgb, var(--c2-accent-on) 88%, transparent);
+}
+.plan3 {
+  --plan-index: 2;
+  top: 58%;
+  right: 10%;
+  transform: rotate(4deg);
+}
+:global([dir="rtl"]) .plan1 {
+  left: auto;
+  right: 5.5%;
+}
+:global([dir="rtl"]) .plan2 {
+  right: auto;
+  left: 7%;
+}
+:global([dir="rtl"]) .plan3 {
+  right: auto;
+  left: 10%;
+}
+.planJoin {
+  position: absolute;
+  top: 30.8%;
+  left: 50%;
+  display: inline-flex;
+  min-height: 53px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 14px 26px;
+  background: linear-gradient(
+    90deg,
+    var(--c2-accent-orange),
+    var(--c2-accent-pink)
+  );
+  color: var(--c2-accent-on);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px
+    color-mix(in srgb, var(--c2-accent-pink) 35%, transparent);
+  transform: translateX(-50%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.planJoin:hover {
+  box-shadow: 0 12px 30px
+    color-mix(in srgb, var(--c2-accent-pink) 45%, transparent);
+  transform: translateX(-50%) translateY(-3px);
+}
+.planJoin span {
+  font-size: 20px;
+}
+
+.storyControls {
+  position: absolute;
+  z-index: 6;
+  inset: auto 4% 40px;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+}
+.progress {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.progress button {
+  width: 18px;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: color-mix(in srgb, var(--c2-accent-violet) 80%, transparent);
+  cursor: pointer;
+  transition:
+    width 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 250ms ease;
+}
+.progress .progressActive {
+  width: 56px;
+  background: var(--c2-accent-pink);
+}
+.nextControl {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-inline-start: auto;
+  color: var(--c2-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.nextControl button {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c2-accent-pink);
+  color: var(--c2-accent-on);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.nextControl button:hover {
+  box-shadow: 0 7px 22px
+    color-mix(in srgb, var(--c2-accent-pink) 42%, transparent);
+  transform: scale(1.06);
+}
+.nextControl svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+:global([dir="rtl"]) .nextControl button[data-forward="true"] svg {
+  transform: rotate(180deg);
+}
+
+@keyframes word-enter {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes caption-enter {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes athlete-arrive {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes polaroid-burst {
+  from {
+    opacity: 0;
+    scale: 0.68;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes ticket-cascade {
+  from {
+    opacity: 0;
+    translate: 40px -50px;
+    rotate: -6deg;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0;
+  }
+}
+@keyframes metric-pop {
+  from {
+    opacity: 0;
+    scale: 0.55;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes plan-float {
+  from {
+    opacity: 0;
+    translate: 0 42px;
+    rotate: 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes sparkle-wander {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(7px, -8px, 0) rotate(28deg);
+  }
+}
+
+@media (max-width: 1050px) and (min-width: 768px) {
+  .planCard {
+    padding: 17px;
+  }
+  .planCard h2 {
+    font-size: 18px;
+  }
+  .planCard p {
+    font-size: 12px;
+  }
+  .price strong {
+    font-size: 36px;
+  }
+  .classTickets {
+    width: 41vw;
+    left: 45%;
+  }
+  :global([dir="rtl"]) .classTickets {
+    left: auto;
+    right: 45%;
+  }
+  .polaroid {
+    padding: 9px 9px 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cinematic {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .progress button,
+  .nextControl button,
+  .planJoin {
+    transition: none;
+  }
+}

@@ -286,7 +286,36 @@
     var(--c2-accent-pink)
   );
   color: #fff;
-  clip-path: polygon(50% 0%,59% 12%,72% 4%,75% 19%,91% 16%,87% 32%,100% 40%,88% 50%,100% 60%,87% 69%,91% 84%,75% 81%,72% 96%,59% 88%,50% 100%,41% 88%,28% 96%,25% 81%,9% 84%,13% 69%,0% 60%,12% 50%,0% 40%,13% 31%,9% 16%,25% 19%,28% 4%,41% 12%);
+  clip-path: polygon(
+    50% 0%,
+    59% 12%,
+    72% 4%,
+    75% 19%,
+    91% 16%,
+    87% 32%,
+    100% 40%,
+    88% 50%,
+    100% 60%,
+    87% 69%,
+    91% 84%,
+    75% 81%,
+    72% 96%,
+    59% 88%,
+    50% 100%,
+    41% 88%,
+    28% 96%,
+    25% 81%,
+    9% 84%,
+    13% 69%,
+    0% 60%,
+    12% 50%,
+    0% 40%,
+    13% 31%,
+    9% 16%,
+    25% 19%,
+    28% 4%,
+    41% 12%
+  );
   filter: drop-shadow(0 12px 25px rgb(20 10 36 / 25%));
   transform: rotate(8deg);
 }
@@ -479,9 +508,9 @@
     padding-block-start: 42px;
   }
   .streakCard {
-    margin-block: 10px 13px;
+    margin-block: 0 13px;
     border-radius: 27px;
-    padding: 20px 15px 15px;
+    padding: 10px 15px 15px;
   }
   .streakCount {
     font-size: 78px;
@@ -497,7 +526,7 @@
   }
   .nextClass {
     margin-block-end: 13px;
-    padding: 16px;
+    padding: 2px;
   }
   .qrButton {
     min-height: 52px;

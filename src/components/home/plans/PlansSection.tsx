@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSitePreferences } from "@/components/providers/site-preferences";
-import { requestAuth } from "@/components/navigation/auth-events";
+import Link from "next/link";
 import { RiyalSymbol } from "@/components/ui/riyal-symbol";
 import { useEntered } from "@/components/home/shared/use-entered";
 import styles from "./plans-section.module.css";
@@ -120,9 +120,9 @@ export function PlansSection() {
                   <ul>
                     {features.map((feature) => <li key={feature}>{feature}</li>)}
                   </ul>
-                  <button type="button" className={styles.choose} onClick={() => requestAuth("signup")}>
+                  <Link href="/join" className={styles.choose}>
                     {t.choose(name)}<span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
-                  </button>
+                  </Link>
                 </div>
               </article>
             );

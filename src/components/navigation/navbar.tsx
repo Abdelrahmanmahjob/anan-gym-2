@@ -1,44 +1,23 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useSitePreferences } from "@/components/providers/site-preferences";
-import { type AuthMode } from "./auth-events";
 import styles from "./navbar.module.css";
 
 const copy = {
   en: {
-    nav: ["Services", "Offer", "Classes", "Coaches", "Plans", "FAQ"],
-    mobileNav: ["Services", "Classes", "Coaches", "Plans", "App", "FAQ"],
+    nav: ["Home", "About", "Services", "Classes", "Trainers", "Contact"], timetable: "Timetable",
     locale: "عربي", login: "Log in", join: "JOIN", menu: "MENU", close: "Close menu",
     account: "Account", themeLight: "Switch to light theme", themeDark: "Switch to dark theme",
-    loginTitle: "Welcome back.", loginIntro: "Log in to book classes and keep your streak going.",
-    signupTitle: "Join the glow.", signupIntro: "Create your account. Your first class is on us.",
-    loginTab: "Log in", signupTab: "Sign up", fullName: "Full name", namePlaceholder: "e.g. Abdullah Saad", signupMobile: "Mobile number",
-    mobile: "Mobile number or email", mobilePlaceholder: "05X XXX XXXX or name@email.com", phonePlaceholder: "05X XXX XXXX",
-    password: "Password", passwordPlaceholder: "Enter your password", forgot: "Forgot password?",
-    submitLogin: "Log in", submitSignup: "Create account", or: "or", google: "Continue with Google",
-    agree: "I agree to the Terms and Privacy Policy", dialogClose: "Close",
   },
   ar: {
-    nav: ["الخدمات", "العرض", "الكلاسات", "المدربون", "الباقات", "الأسئلة"],
-    mobileNav: ["الخدمات", "الكلاسات", "المدربون", "الباقات", "التطبيق", "الأسئلة"],
+    nav: ["الرئيسية", "عن النادي", "الخدمات", "الكلاسات", "المدربون", "تواصل معنا"], timetable: "الجدول",
     locale: "EN", login: "دخول", join: "اشترك", menu: "القائمة", close: "إغلاق القائمة",
     account: "الحساب", themeLight: "التبديل إلى الوضع الفاتح", themeDark: "التبديل إلى الوضع الداكن",
-    loginTitle: "أهلاً من جديد.", loginIntro: "سجّل دخولك عشان تحجز الكلاسات وتكمّل سلسلتك.",
-    signupTitle: "انضم للتوهّج.", signupIntro: "أنشئ حسابك، وأول كلاس علينا.",
-    loginTab: "تسجيل الدخول", signupTab: "حساب جديد", fullName: "الاسم الكامل", namePlaceholder: "مثال: عبدالله سعد", signupMobile: "رقم الجوال",
-    mobile: "رقم الجوال أو البريد", mobilePlaceholder: "05X XXX XXXX أو name@email.com", phonePlaceholder: "05X XXX XXXX",
-    password: "كلمة المرور", passwordPlaceholder: "اكتب كلمة المرور", forgot: "نسيت كلمة المرور؟",
-    submitLogin: "تسجيل الدخول", submitSignup: "إنشاء حساب", or: "أو", google: "المتابعة باستخدام Google",
-    agree: "أوافق على الشروط وسياسة الخصوصية", dialogClose: "إغلاق",
   },
 } as const;
-
-const navTargets = ["#services", "#offer", "#classes", "#coaches", "#plans", "#faq"];
-const mobileTargets = ["#services", "#classes", "#coaches", "#plans", "#app", "#faq"];
 
 function Icon({ kind }: { kind: "sun" | "moon" | "user" | "close" }) {
   if (kind === "sun") return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>;
@@ -48,107 +27,154 @@ function Icon({ kind }: { kind: "sun" | "moon" | "user" | "close" }) {
 }
 
 function Brand({ compact = false, onClick }: { compact?: boolean; onClick?: () => void }) {
-  return <Link className={`${styles.brand} ${compact ? styles.brandCompact : ""}`} href="/" onClick={onClick} aria-label="ANAN Sustainability home">
+  return <Link className={`${styles.brand} ${compact ? styles.brandCompact : ""}`} href="/home" onClick={onClick} aria-label="ANAN Sustainability home">
     <span className={styles.brandMark} aria-hidden="true" />
     <span className={styles.brandWordmark} aria-hidden="true"><span>ANAN</span><small>SUSTAINABILITY</small></span>
   </Link>;
 }
 
+const targets = ["/home", "/about", "/services", "/classes", "/trainers", "/contact"];
+
 export function Navbar() {
   const { locale, theme, setLocale, setTheme } = useSitePreferences();
   const t = copy[locale];
+  const pathname = usePathname();
+  const current = pathname === "/" ? "/home" : pathname;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<AuthMode | null>(null);
-  const [activeTarget, setActiveTarget] = useState("");
+  const [classesOpen, setClassesOpen] = useState(false);
+  const [mobileClasses, setMobileClasses] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onHashChange = () => setActiveTarget(window.location.hash);
-    onHashChange();
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
-  useEffect(() => {
-    const onRequestAuth = (event: Event) => {
-      const mode = (event as CustomEvent<AuthMode>).detail;
-      if (mode === "login" || mode === "signup") { setMenuOpen(false); setAuthMode(mode); }
+    let last = window.scrollY;
+    const scroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (Math.abs(y - last) < 3) return;
+      setHidden(y > 110 && y < last);
+      last = y;
     };
-    window.addEventListener("anan:open-auth", onRequestAuth);
-    return () => window.removeEventListener("anan:open-auth", onRequestAuth);
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
   }, []);
 
   useEffect(() => {
-    const open = menuOpen || authMode !== null;
-    if (!open) return;
-    const oldOverflow = document.body.style.overflow;
+    const frame = window.requestAnimationFrame(() => {
+      setMenuOpen(false);
+      setClassesOpen(false);
+      setMobileClasses(false);
+      setHidden(false);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1320px)");
+    const resize = () => {
+      if (desktop.matches) {
+        setMenuOpen(false);
+        setMobileClasses(false);
+      }
+    };
+    desktop.addEventListener("change", resize);
+    return () => desktop.removeEventListener("change", resize);
+  }, []);
+
+  useEffect(() => {
+    if (!classesOpen) return;
+    const outside = (event: PointerEvent) => {
+      if (!dropdownRef.current?.contains(event.target as Node)) setClassesOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setClassesOpen(false);
+        dropdownButton.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [classesOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setMenuOpen(false); setAuthMode(null); }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
     };
-    window.addEventListener("keydown", onKeyDown);
-    (menuOpen ? menuRef.current : dialogRef.current)?.focus();
-    return () => { document.body.style.overflow = oldOverflow; window.removeEventListener("keydown", onKeyDown); };
-  }, [menuOpen, authMode]);
+    window.addEventListener("keydown", escape);
+    menuRef.current?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", escape);
+    };
+  }, [menuOpen]);
 
-  function openAuth(mode: AuthMode) { setMenuOpen(false); setAuthMode(mode); }
-  function followLink() { setMenuOpen(false); }
-  function submitAuth(event: FormEvent<HTMLFormElement>) { event.preventDefault(); }
+  const close = () => { setMenuOpen(false); setClassesOpen(false); };
+  const active = (path: string) => current === path || (path === "/classes" && current === "/timetable");
   const themeLabel = theme === "dark" ? t.themeLight : t.themeDark;
 
   return <>
-    <header className={styles.header}>
-      <Brand />
+    <header className={styles.header + (hidden && !menuOpen && !classesOpen ? " " + styles.headerHidden : "")}>
+      <Brand onClick={close} />
       <nav className={styles.desktopNav} aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}>
-        {t.nav.map((label, index) => <a key={navTargets[index]} href={navTargets[index]} className={`${styles.navLink} ${activeTarget === navTargets[index] ? styles.navLinkActive : ""}`}>{label}</a>)}
+        {t.nav.map((label, i) => {
+          const path = targets[i];
+          if (path !== "/classes") return <Link key={path} href={path} onClick={close} aria-current={active(path) ? "page" : undefined} className={styles.navLink + (active(path) ? " " + styles.navLinkActive : "")}>{label}</Link>;
+          return <div key={path} className={styles.dropdown} ref={dropdownRef}
+            onMouseEnter={() => setClassesOpen(true)} onMouseLeave={() => setClassesOpen(false)}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setClassesOpen(false); }}>
+            <button ref={dropdownButton} type="button" className={styles.navLink + (active(path) ? " " + styles.navLinkActive : "")}
+              aria-expanded={classesOpen} aria-controls="classes-dropdown" onClick={() => setClassesOpen(true)}>
+              {label}<span className={styles.chevron} aria-hidden="true" />
+            </button>
+            <div id="classes-dropdown" className={styles.dropdownPanel + (classesOpen ? " " + styles.dropdownVisible : "")} inert={!classesOpen}>
+              <Link href="/classes" onClick={close} aria-current={current === "/classes" ? "page" : undefined}>{label}</Link>
+              <Link href="/timetable" onClick={close} aria-current={current === "/timetable" ? "page" : undefined}>{t.timetable}</Link>
+            </div>
+          </div>;
+        })}
       </nav>
       <div className={styles.desktopControls}>
         <div className={styles.headerActions}>
-          <button className={styles.localeButton} type="button" onClick={() => setLocale(locale === "en" ? "ar" : "en")} aria-label={locale === "en" ? "Switch language to Arabic" : "Switch language to English"}>{t.locale}</button>
-          <button className={styles.iconButton} type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={themeLabel} title={themeLabel}><Icon kind={theme === "dark" ? "sun" : "moon"} /></button>
-          <button className={styles.loginButton} type="button" onClick={() => openAuth("login")}>{t.login}</button>
+          <button className={styles.localeButton} type="button" onClick={() => setLocale(locale === "en" ? "ar" : "en")}>{t.locale}</button>
+          <button className={styles.iconButton} type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={themeLabel}><Icon kind={theme === "dark" ? "sun" : "moon"} /></button>
+          <Link className={styles.loginButton} href="/login" onClick={close}>{t.login}</Link>
         </div>
-        <button className={styles.joinBurst} type="button" onClick={() => openAuth("signup")}><span>{t.join}</span></button>
+        <Link className={styles.joinBurst} href="/join" onClick={close}><span>{t.join}</span></Link>
       </div>
-
       <div className={styles.mobileActions}>
-        <button className={styles.mobileLocale} type="button" onClick={() => setLocale(locale === "en" ? "ar" : "en")} aria-label={locale === "en" ? "Switch language to Arabic" : "Switch language to English"}>{t.locale}</button>
+        <button className={styles.mobileLocale} type="button" onClick={() => setLocale(locale === "en" ? "ar" : "en")}>{t.locale}</button>
         <button className={styles.mobileIcon} type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={themeLabel}><Icon kind={theme === "dark" ? "sun" : "moon"} /></button>
-        <button className={styles.mobileIcon} type="button" onClick={() => openAuth("login")} aria-label={t.account}><Icon kind="user" /></button>
-        <button className={styles.menuButton} type="button" onClick={() => setMenuOpen(true)}>{t.menu}</button>
+        <Link className={styles.mobileIcon} href="/login" aria-label={t.login}><Icon kind="user" /></Link>
+        <button className={styles.menuButton} type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>{t.menu}</button>
       </div>
     </header>
-
-    <div className={`${styles.menuOverlay} ${menuOpen ? styles.menuOpen : ""}`} aria-hidden={!menuOpen}>
-      <div className={styles.menuPanel} ref={menuRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={locale === "ar" ? "القائمة" : "Navigation menu"}>
-        <div className={styles.menuTop}><Brand compact onClick={followLink} /><button className={styles.closeButton} type="button" aria-label={t.close} onClick={() => setMenuOpen(false)}><Icon kind="close" /></button></div>
-        <nav className={styles.mobileNav} aria-label={locale === "ar" ? "التنقل" : "Navigation"}>
-          {t.mobileNav.map((label, index) => <a key={mobileTargets[index]} href={mobileTargets[index]} onClick={followLink}>{label}</a>)}
+    <div className={styles.menuOverlay + (menuOpen ? " " + styles.menuOpen : "")} aria-hidden={!menuOpen} inert={!menuOpen}>
+      <div className={styles.menuPanel} ref={menuRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t.menu}>
+        <div className={styles.menuTop}><Brand compact onClick={close} /><button className={styles.closeButton} type="button" aria-label={t.close} onClick={close}><Icon kind="close" /></button></div>
+        <nav className={styles.mobileNav} aria-label={t.menu}>
+          {t.nav.map((label, i) => {
+            const path = targets[i];
+            if (path !== "/classes") return <Link key={path} href={path} onClick={close} aria-current={active(path) ? "page" : undefined}>{label}</Link>;
+            return <div key={path} className={styles.mobileDropdown}>
+              <button type="button" aria-expanded={mobileClasses} aria-controls="mobile-classes" onClick={() => setMobileClasses(!mobileClasses)}>{label}<span className={styles.chevron} aria-hidden="true" /></button>
+              <div id="mobile-classes" className={styles.mobileSubmenu} hidden={!mobileClasses}>
+                <Link href="/classes" onClick={close} aria-current={current === "/classes" ? "page" : undefined}>{label}</Link>
+                <Link href="/timetable" onClick={close} aria-current={current === "/timetable" ? "page" : undefined}>{t.timetable}</Link>
+              </div>
+            </div>;
+          })}
         </nav>
-        <div className={styles.menuBottom}><Button variant="primary" onClick={() => openAuth("signup")}>{locale === "en" ? "Join" : "اشترك الآن"}</Button><Button variant="secondary" onClick={() => openAuth("login")}>{t.login}</Button></div>
+        <div className={styles.menuBottom}><Link className="c2-button button--primary" href="/join" onClick={close}>{t.join}</Link><Link className="c2-button button--secondary" href="/login" onClick={close}>{t.login}</Link></div>
       </div>
     </div>
-
-    {authMode && <div className={styles.authBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setAuthMode(null); }}>
-      <section className={styles.authDialog} ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <button className={styles.authClose} type="button" aria-label={t.dialogClose} onClick={() => setAuthMode(null)}><Icon kind="close" /></button>
-        <h2 id="auth-title">{authMode === "login" ? t.loginTitle : t.signupTitle}</h2>
-        <p className={styles.authIntro}>{authMode === "login" ? t.loginIntro : t.signupIntro}</p>
-        <div className={styles.authTabs} role="tablist">
-          <button type="button" role="tab" aria-selected={authMode === "login"} className={authMode === "login" ? styles.tabActive : ""} onClick={() => setAuthMode("login")}>{t.loginTab}</button>
-          <button type="button" role="tab" aria-selected={authMode === "signup"} className={authMode === "signup" ? styles.tabActive : ""} onClick={() => setAuthMode("signup")}>{t.signupTab}</button>
-        </div>
-        <form className={`${styles.authForm} ${authMode === "signup" ? styles.authFormSignup : ""}`} onSubmit={submitAuth}>
-          {authMode === "signup" && <label>{t.fullName}<input autoComplete="name" placeholder={t.namePlaceholder} /></label>}
-          <label>{authMode === "signup" ? t.signupMobile : t.mobile}<input autoComplete={authMode === "signup" ? "tel" : "username"} placeholder={authMode === "signup" ? t.phonePlaceholder : t.mobilePlaceholder} /></label>
-          <label>{t.password}<input type="password" autoComplete={authMode === "login" ? "current-password" : "new-password"} placeholder={t.passwordPlaceholder} /></label>
-          {authMode === "login" ? <button className={styles.forgotButton} type="button">{t.forgot}</button> : <label className={styles.agree}><input type="checkbox" />{t.agree}</label>}
-          <Button variant="primary" type="submit">{authMode === "login" ? t.submitLogin : t.submitSignup}</Button>
-        </form>
-        <div className={styles.divider}><span>{t.or}</span></div>
-        <button type="button" className={styles.googleButton}><Image src="/brand/google.svg" width={18} height={18} alt="" />{t.google}</button>
-      </section>
-    </div>}
   </>;
 }

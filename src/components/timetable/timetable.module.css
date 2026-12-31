@@ -1,0 +1,323 @@
+.section {
+  padding: 120px clamp(40px, 5.56vw, 80px);
+  color: var(--c2-text-primary);
+  --glass: rgb(255 255 255 / 62%);
+  --stroke: rgb(255 255 255 / 95%);
+  --head: rgb(20 10 36 / 6%);
+  --shadow: rgb(89 33 117 / 12%);
+}
+:global([data-theme="dark"]) .section {
+  --glass: rgb(255 255 255 / 6%);
+  --stroke: rgb(255 255 255 / 14%);
+  --head: rgb(255 255 255 / 8%);
+  --shadow: rgb(20 5 51 / 18%);
+}
+.stage {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.weekNav,
+.desktop,
+.mobileEmpty {
+  border: 1px solid var(--stroke);
+  background: var(--glass);
+  box-shadow: 0 20px 50px -10px var(--shadow);
+  backdrop-filter: blur(24px);
+}
+.weekNav {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 999px;
+}
+.weekNav button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--c2-border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c2-text-primary);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.weekNav button:hover {
+  background: var(--c2-bg-elevated);
+  transform: scale(1.06);
+}
+.weekLabel {
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: start;
+}
+.weekLabel span,
+.sampleLabel {
+  color: var(--c2-accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.weekLabel strong {
+  font-size: 18px;
+  line-height: 1.2;
+}
+.sampleLabel {
+  margin: 24px 0 8px;
+}
+.desktop {
+  border-radius: 32px;
+  overflow: hidden;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.table th,
+.table td {
+  padding: 12px 12px;
+  text-align: center;
+  border-inline-end: 1px solid var(--c2-border-subtle);
+}
+.table thead,
+.emptyHead {
+  background: var(--head);
+}
+.table thead th {
+  height: 76px;
+  color: var(--c2-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.table thead b {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--c2-text-primary);
+  font-size: 20px;
+}
+.table thead th.today {
+  background: var(--c2-accent-pink);
+  color: white;
+}
+.table thead .today b {
+  color: white;
+}
+.table tbody th {
+  color: var(--c2-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.table tbody tr {
+  border-block-start: 1px solid var(--c2-border-subtle);
+}
+.session {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--c2-bg-elevated);
+  color: var(--c2-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dash {
+  color: var(--c2-text-muted);
+}
+.emptyHead {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.emptyHead span {
+  padding: 16px 8px;
+  font-size: 12px;
+  color: var(--c2-text-muted);
+}
+.emptyHead b {
+  display: block;
+  font-size: 20px;
+  color: var(--c2-text-primary);
+}
+.empty {
+  min-height: 285px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 72px 32px;
+}
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--c2-accent-pink);
+  color: white;
+}
+.empty h2 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0;
+}
+.empty p {
+  margin: 4px 0 0;
+  color: var(--c2-text-secondary);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.mobile {
+  display: none;
+}
+.weekNav button:focus-visible,
+.chips button:focus-visible {
+  outline: 2px solid var(--c2-accent-orange);
+  outline-offset: 3px;
+}
+.section:dir(rtl) .table th,
+.section:dir(rtl) .table td {
+  text-align: center;
+}
+@media (max-width: 1000px) and (min-width: 768px) {
+  .table th,
+  .table td {
+    padding: 10px 4px;
+  }
+  .session {
+    font-size: 11px;
+    padding: 6px 4px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 767px) {
+  .section {
+    padding: 64px 20px;
+  }
+  .weekNav {
+    padding: 8px;
+  }
+  .weekLabel strong {
+    font-size: 15px;
+  }
+  .sampleLabel {
+    margin: 20px 0 8px;
+  }
+  .desktop {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    padding: 4px;
+    margin: -4px;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips button {
+    flex: none;
+    padding: 10px 16px;
+    border: 1px solid var(--c2-border-subtle);
+    border-radius: 999px;
+    background: var(--c2-bg-surface);
+    color: var(--c2-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 250ms ease,
+      color 250ms ease,
+      scale 250ms ease;
+  }
+  .chips button.selected {
+    background: var(--c2-accent-pink);
+    border-color: var(--c2-accent-pink);
+    color: white;
+    scale: 1.02;
+  }
+  .dayView {
+    margin-block-start: 28px;
+    animation: day-enter 250ms ease-out both;
+  }
+  .mobileEmpty {
+    border-radius: 28px;
+  }
+  .empty {
+    min-height: 248px;
+    padding: 28px;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+  }
+  .emptyIcon {
+    width: 84px;
+    height: 84px;
+    border: 4px solid transparent;
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(135deg, #ff2e87, #9e66ff) border-box;
+    color: #ff5ba3;
+  }
+  .empty p {
+    font-size: 15px;
+  }
+  .dayList {
+    display: grid;
+    gap: 10px;
+  }
+  .dayList > div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--c2-border-subtle);
+    border-radius: 18px;
+    background: var(--c2-bg-surface);
+  }
+  .dayList span {
+    color: var(--c2-accent-text);
+    font-size: 14px;
+  }
+}
+@keyframes day-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weekNav button,
+  .chips button {
+    transition: none;
+  }
+  .weekNav button:hover,
+  .chips button.selected {
+    transform: none;
+    scale: none;
+  }
+  .dayView {
+    animation: none;
+  }
+}

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useSitePreferences } from "@/components/providers/site-preferences";
-import { requestAuth } from "@/components/navigation/auth-events";
+import Link from "next/link";
 import { useEntered } from "@/components/home/shared/use-entered";
 import styles from "./coaches-section.module.css";
 
@@ -97,13 +97,10 @@ export function CoachesSection() {
                 <div className={styles.coachInfo}>
                   <h3>{name}</h3>
                   <p>{coach.specialty[locale === "ar" ? 1 : 0]}</p>
-                  <button
-                    type="button"
-                    className={styles.bookLink}
-                    onClick={() => requestAuth("signup")}
+                  <Link href="/join" className={styles.bookLink}
                   >
                     {t.book}<span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
-                  </button>
+                  </Link>
                 </div>
               </article>
             );

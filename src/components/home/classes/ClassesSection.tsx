@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { useSitePreferences } from "@/components/providers/site-preferences";
-import { requestAuth } from "@/components/navigation/auth-events";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { useEntered } from "@/components/home/shared/use-entered";
 import styles from "./classes-section.module.css";
 
@@ -186,10 +185,9 @@ export function ClassesSection() {
               >
                 {session.spots === "full" ? t.full : t.spots(session.spots)}
               </div>
-              <Button
-                variant={session.spots === "full" ? "secondary" : "primary"}
-                className={styles.bookingButton}
-                onClick={() => requestAuth("signup")}
+              <Link
+                href="/join"
+                className={`c2-button ${session.spots === "full" ? "button--secondary" : "button--primary"} ${styles.bookingButton}`}
               >
                 <span className="c2-button__label">
                   {session.spots === "full" ? t.waitlist : t.book}
@@ -199,7 +197,7 @@ export function ClassesSection() {
                     {locale === "ar" ? "←" : "→"}
                   </span>
                 )}
-              </Button>
+              </Link>
             </article>
           ))}
         </div>

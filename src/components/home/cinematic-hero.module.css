@@ -128,10 +128,10 @@
   );
   background-clip: text;
   font-family: var(--c2-font-rubik);
-  font-size: clamp(100px, 15.3vw, 190px);
+  font-size: clamp(100px, 15vw, 170px);
   font-weight: 900;
   letter-spacing: -0.065em;
-  line-height: 0.93;
+  line-height: 1.25;
   text-align: center;
   white-space: nowrap;
   -webkit-text-fill-color: transparent;
@@ -992,5 +992,299 @@
   .nextControl button,
   .planJoin {
     transition: none;
+  }
+}
+
+/* Mobile uses the same five scenes. The fixed section reserves space for every
+   scene and its controls, so changing scenes never moves the following section. */
+@media (max-width: 767px) {
+  .cinematic {
+    display: block;
+    height: 700px;
+    min-height: 700px;
+    max-height: 700px;
+    margin-top: -72px;
+  }
+
+  .stage {
+    inset: 76px 0 76px;
+  }
+
+  .cinematic[data-locale] .stage[data-scene] .giantWord {
+    top: 7%;
+    left: 50%;
+    right: auto;
+    max-width: 96%;
+    font-size: clamp(58px, 19vw, 130px);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene] .giantWord {
+    font-size: clamp(56px, 17vw, 115px);
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .cinematic[data-locale] .stage[data-scene] .storyLine {
+    top: auto;
+    bottom: 4%;
+    left: 50%;
+    right: auto;
+    max-width: 94%;
+    font-size: clamp(23px, 6.5vw, 38px);
+    transform: translateX(-50%) rotate(-3deg);
+    white-space: nowrap;
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene] .storyLine {
+    font-size: clamp(20px, 5.7vw, 34px);
+    transform: translateX(-50%) rotate(2deg);
+  }
+
+  .cinematic[data-locale] .stage[data-scene] .athlete {
+    top: 24%;
+    left: 50%;
+    right: auto;
+    width: min(64vw, 300px);
+    transform: translateX(-50%);
+  }
+
+  .cinematic[data-locale] .stage[data-scene="1"] .athlete {
+    top: 34%;
+    width: min(42vw, 190px);
+  }
+
+  .polaroids {
+    inset: 24% 5% auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .cinematic[data-locale] .polaroid {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 6px 6px 9px;
+    transform: rotate(-4deg);
+  }
+
+  .cinematic[data-locale] .polaroid:nth-child(even) {
+    transform: rotate(4deg);
+  }
+
+  .polaroid figcaption,
+  .cinematic[data-locale="ar"] .polaroid figcaption {
+    padding-top: 5px;
+    font-size: clamp(13px, 3.6vw, 20px);
+    line-height: 1.2;
+  }
+
+  .cinematic[data-locale] .stage[data-scene="2"] .athlete {
+    top: auto;
+    bottom: 7%;
+    left: 8%;
+    width: min(28vw, 150px);
+    transform: none;
+    opacity: 0.7;
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene="2"] .athlete {
+    left: auto;
+    right: 8%;
+  }
+
+  .cinematic[data-locale] .stage[data-scene="2"] .classTickets {
+    top: 26%;
+    left: 6%;
+    right: auto;
+    width: 88%;
+    gap: 9px;
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene="2"] .classTickets {
+    left: auto;
+    right: 6%;
+  }
+
+  .classTickets li {
+    min-height: 40px;
+    gap: 7px;
+    padding: 7px 10px;
+  }
+
+  .classTickets li:nth-child(even) {
+    margin-inline-start: 12px;
+  }
+
+  .ticketDot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .classTickets strong {
+    font-size: clamp(12px, 3.5vw, 17px);
+  }
+  .classTickets small {
+    font-size: clamp(10px, 2.8vw, 14px);
+  }
+
+  .cinematic[data-locale] .stage[data-scene="3"] .athlete {
+    top: 29%;
+    left: 68%;
+    right: auto;
+    width: min(48vw, 240px);
+    transform: translateX(-50%);
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene="3"] .athlete {
+    left: 32%;
+  }
+
+  .cinematic[data-locale] .stage[data-scene="3"] .metric {
+    left: 6%;
+    right: auto;
+    width: clamp(70px, 23vw, 110px);
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene="3"] .metric {
+    left: auto;
+    right: 6%;
+  }
+
+  .cinematic[data-locale] .stage[data-scene="3"] .metric1 {
+    top: 25%;
+  }
+  .cinematic[data-locale] .stage[data-scene="3"] .metric2 {
+    top: 44%;
+  }
+  .cinematic[data-locale] .stage[data-scene="3"] .metric3 {
+    top: 63%;
+  }
+
+  .metric strong {
+    font-size: clamp(22px, 6vw, 38px);
+  }
+  .metric span {
+    margin-top: 3px;
+    font-size: clamp(9px, 2.5vw, 14px);
+  }
+
+  .cinematic[data-locale] .stage[data-scene="4"] .athlete {
+    top: 34%;
+    left: 78%;
+    width: min(38vw, 185px);
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene="4"] .athlete {
+    left: 22%;
+  }
+
+  .cinematic[data-locale] .stage[data-scene="4"] .planCard {
+    left: 6%;
+    right: auto;
+    width: 62%;
+    min-height: 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    transform: rotate(-2deg);
+  }
+
+  .cinematic[data-locale="ar"] .stage[data-scene="4"] .planCard {
+    left: auto;
+    right: 6%;
+    transform: rotate(2deg);
+  }
+
+  .cinematic[data-locale] .stage[data-scene="4"] .plan1 {
+    top: 26%;
+  }
+  .cinematic[data-locale] .stage[data-scene="4"] .plan2 {
+    top: 43%;
+  }
+  .cinematic[data-locale] .stage[data-scene="4"] .plan3 {
+    top: 60%;
+  }
+
+  .planCard h2 {
+    font-size: 16px;
+  }
+  .planCard p {
+    margin: 3px 0 5px;
+    font-size: 11px;
+  }
+  .price strong {
+    font-size: 25px;
+  }
+  .price small {
+    font-size: 10px;
+  }
+
+  .cinematic[data-locale] .stage[data-scene="4"] .planJoin {
+    top: auto;
+    bottom: 1%;
+    left: 50%;
+    min-height: 36px;
+    padding: 6px 16px;
+    font-size: 13px;
+    transform: translateX(-50%);
+  }
+
+  .cinematic[data-locale] .stage[data-scene="4"] .storyLine {
+    top: 20%;
+    bottom: auto;
+    font-size: clamp(18px, 4.5vw, 28px);
+  }
+
+  .storyControls {
+    inset: auto 5% 14px;
+    min-height: 48px;
+    gap: 8px;
+  }
+
+  .progress {
+    position: static;
+    gap: 5px;
+    transform: none;
+  }
+
+  .progress button {
+    width: 12px;
+    height: 6px;
+  }
+  .progress .progressActive {
+    width: 28px;
+  }
+  .nextControl {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .nextControl button {
+    width: 42px;
+    height: 42px;
+  }
+  .nextControl svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .polaroids {
+    width: min(90%, 440px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .progress button {
+    position: relative;
+  }
+
+  .progress button::after {
+    position: absolute;
+    inset: -12px -2px;
+    content: "";
   }
 }

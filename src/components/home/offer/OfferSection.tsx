@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSitePreferences } from "@/components/providers/site-preferences";
-import { requestAuth } from "@/components/navigation/auth-events";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { useEntered } from "@/components/home/shared/use-entered";
 import styles from "./offer-section.module.css";
 
@@ -77,15 +76,15 @@ export function OfferSection() {
                   </div>
                 ))}
               </div>
-              <Button
-                className={styles.claimButton}
-                onClick={() => requestAuth("signup")}
+              <Link
+                href="/join"
+                className={`c2-button button--primary ${styles.claimButton}`}
               >
                 <span className="c2-button__label">{t.claim}</span>
                 <span className={styles.buttonArrow} aria-hidden="true">
                   {locale === "ar" ? "←" : "→"}
                 </span>
-              </Button>
+              </Link>
             </div>
           </div>
           <div className={styles.classSticker} aria-label={t.deal.join(" ")}>

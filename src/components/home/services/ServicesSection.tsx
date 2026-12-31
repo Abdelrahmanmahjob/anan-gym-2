@@ -1,22 +1,34 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { useSitePreferences } from "@/components/providers/site-preferences";
-import { requestAuth } from "@/components/navigation/auth-events";
+import {
+  serviceHref,
+  type ServiceSlug,
+} from "@/components/services/service-data";
 import { RiyalSymbol } from "@/components/ui/riyal-symbol";
 import { useEntered } from "@/components/home/shared/use-entered";
-import { useHorizontalDrag } from "@/components/home/shared/use-horizontal-drag";
+import {
+  scrollToInlineStart,
+  useHorizontalDrag,
+} from "@/hooks/use-horizontal-drag";
 import styles from "./services-section.module.css";
 
 const services = [
-  { key: "personal", image: "personal-training.png", price: "199" },
-  { key: "group", image: "group-classes.png", price: "149" },
-  { key: "nutrition", image: "nutrition-plans.png", price: "129" },
-  { key: "assessment", image: "body-assessment.png", price: "79" },
-  { key: "recovery", image: "recovery-spa.png", price: "99" },
-  { key: "boxing", image: "boxing-mma.png", price: "179" },
+  { key: "strength", image: "strength-training.png", price: "199" },
+  { key: "cardio", image: "cardio-blast.png", price: "149" },
+  { key: "flexibility", image: "flexibility.png", price: "129" },
+  { key: "personal", image: "personal-coaching.png", price: "79" },
 ] as const;
+
+const serviceRoutes: Record<(typeof services)[number]["key"], ServiceSlug> = {
+  strength: "strength-training",
+  cardio: "cardio-blast",
+  flexibility: "flexibility",
+  personal: "personal-coaching",
+};
 
 const serviceCopy = {
   en: {
@@ -28,12 +40,10 @@ const serviceCopy = {
     from: "From",
     unit: "/ session",
     cards: [
-      ["Personal training", "1-on-1 plan built around you"],
-      ["Group classes", "HIIT, cycling, boxing and more"],
-      ["Nutrition plans", "Meals that match your training"],
-      ["Body assessment", "InBody scan and a progress check"],
-      ["Recovery & spa", "Sauna, steam and stretching"],
-      ["Boxing & MMA", "Technique, pads and conditioning"],
+      ["Strength Training", "Build muscle and increase stamina."],
+      ["Cardio Blast", "Heart health and weight loss."],
+      ["Flexibility", "Clarity, mobility, and recovery."],
+      ["Personal Coaching", "One-to-one trainer support."],
     ],
   },
   ar: {
@@ -45,12 +55,10 @@ const serviceCopy = {
     from: "يبدأ من",
     unit: "/ جلسة",
     cards: [
-      ["تدريب شخصي", "خطة فردية مبنية عليك"],
-      ["كلاسات جماعية", "HIIT ودراجات وملاكمة وغيرها"],
-      ["خطط تغذية", "وجبات تناسب تمرينك"],
-      ["قياس الجسم", "فحص InBody ومتابعة تقدمك"],
-      ["الاستشفاء والسبا", "ساونا وبخار وإطالة"],
-      ["ملاكمة وفنون قتالية", "تكنيك وأكف ولياقة"],
+      ["تدريب القوة", "بناء العضلات وزيادة التحمل."],
+      ["التمارين القلبية", "صحة القلب وفقدان الوزن."],
+      ["المرونة", "الوضوح والحركة والاستشفاء."],
+      ["التدريب الشخصي", "دعم المدرب فردًا."],
     ],
   },
 } as const;
@@ -60,7 +68,9 @@ export function ServicesSection() {
   const t = serviceCopy[locale];
   const { ref, entered } = useEntered();
   const carouselRef = useRef<HTMLDivElement>(null);
-  const drag = useHorizontalDrag(locale);
+  const { dragHandlers, isDragging } = useHorizontalDrag(locale === "ar", {
+    allowLinkDrag: true,
+  });
   const [activeSlide, setActiveSlide] = useState(0);
 
   return (
@@ -92,67 +102,18 @@ export function ServicesSection() {
                 key={service.key}
                 style={{ "--card-index": index } as React.CSSProperties}
               >
-                <div className={styles.serviceMedia}>
-                  <Image
-                    src={`/images/home/services/${service.image}`}
-                    alt=""
-                    fill
-                    sizes="(max-width: 767px) 84vw, (max-width: 1100px) 44vw, 31vw"
-                    className={styles.serviceImage}
-                  />
-                </div>
-                <span className={styles.serviceTape} aria-hidden="true" />
-                <div className={styles.serviceBody}>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <div className={styles.servicePrice}>
-                    <span>{t.from}</span>
-                    <div className={styles.servicePriceRow}>
-                      <strong><RiyalSymbol label={locale === "ar" ? "ريال سعودي" : "Saudi riyals"} />{service.price}</strong>
-                      <button className={styles.serviceArrow} type="button" aria-label={`${locale === "ar" ? "احجز" : "Book"} ${title}`} onClick={() => requestAuth("signup")}><span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span></button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        <div className={styles.serviceCarousel}>
-          <div
-            className={styles.carouselViewport}
-            ref={carouselRef}
-            dir={locale === "ar" ? "rtl" : "ltr"}
-            onPointerDown={drag.onPointerDown}
-            onPointerMove={drag.onPointerMove}
-            onPointerUp={drag.onPointerUp}
-            onPointerCancel={drag.onPointerCancel}
-            onLostPointerCapture={drag.onLostPointerCapture}
-            onClickCapture={drag.onClickCapture}
-            onScroll={(event) => {
-              const card = event.currentTarget
-                .firstElementChild as HTMLElement | null;
-              if (card)
-                setActiveSlide(
-                  Math.min(
-                    services.length - 1,
-                    Math.round(
-                      Math.abs(event.currentTarget.scrollLeft) /
-                        (card.offsetWidth + 14),
-                    ),
-                  ),
-                );
-            }}
-          >
-            {services.map((service, index) => {
-              const [title, description] = t.cards[index];
-              return (
-                <article className={styles.serviceCard} key={service.key}>
+                <Link
+                  className={styles.serviceLink}
+                  href={serviceHref(serviceRoutes[service.key])}
+                  data-drag-link
+                  aria-label={title}
+                >
                   <div className={styles.serviceMedia}>
                     <Image
-                      src={`/images/home/services/${service.image}`}
+                      src={`/images/services/${service.image}`}
                       alt=""
                       fill
-                      sizes="84vw"
+                      sizes="(max-width: 767px) 84vw, (max-width: 1100px) 44vw, 31vw"
                       className={styles.serviceImage}
                     />
                   </div>
@@ -163,11 +124,98 @@ export function ServicesSection() {
                     <div className={styles.servicePrice}>
                       <span>{t.from}</span>
                       <div className={styles.servicePriceRow}>
-                        <strong><RiyalSymbol label={locale === "ar" ? "ريال سعودي" : "Saudi riyals"} />{service.price}</strong>
-                        <button className={styles.serviceArrow} type="button" aria-label={`${locale === "ar" ? "احجز" : "Book"} ${title}`} onClick={() => requestAuth("signup")}><span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span></button>
+                        <strong>
+                          <RiyalSymbol
+                            label={
+                              locale === "ar" ? "ريال سعودي" : "Saudi riyals"
+                            }
+                          />
+                          {service.price}
+                        </strong>
+                        <span
+                          className={styles.serviceArrow}
+                          aria-hidden="true"
+                        >
+                          <span>{locale === "ar" ? "←" : "→"}</span>
+                        </span>
                       </div>
                     </div>
                   </div>
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+        <div className={styles.serviceCarousel}>
+          <div
+            className={
+              styles.carouselViewport +
+              (isDragging ? " " + styles.dragging : "")
+            }
+            ref={carouselRef}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+            {...dragHandlers}
+            onScroll={(event) => {
+              const viewport = event.currentTarget;
+              const bounds = viewport.getBoundingClientRect();
+              const center = (bounds.left + bounds.right) / 2;
+              let nearest = 0;
+              let distance = Infinity;
+              Array.from(viewport.children).forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                const offset = Math.abs((rect.left + rect.right) / 2 - center);
+                if (offset < distance) {
+                  distance = offset;
+                  nearest = index;
+                }
+              });
+              setActiveSlide(nearest);
+            }}
+          >
+            {services.map((service, index) => {
+              const [title, description] = t.cards[index];
+              return (
+                <article className={styles.serviceCard} key={service.key}>
+                  <Link
+                    className={styles.serviceLink}
+                    href={serviceHref(serviceRoutes[service.key])}
+                    data-drag-link
+                    aria-label={title}
+                  >
+                    <div className={styles.serviceMedia}>
+                      <Image
+                        src={`/images/services/${service.image}`}
+                        alt=""
+                        fill
+                        sizes="84vw"
+                        className={styles.serviceImage}
+                      />
+                    </div>
+                    <span className={styles.serviceTape} aria-hidden="true" />
+                    <div className={styles.serviceBody}>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                      <div className={styles.servicePrice}>
+                        <span>{t.from}</span>
+                        <div className={styles.servicePriceRow}>
+                          <strong>
+                            <RiyalSymbol
+                              label={
+                                locale === "ar" ? "ريال سعودي" : "Saudi riyals"
+                              }
+                            />
+                            {service.price}
+                          </strong>
+                          <span
+                            className={styles.serviceArrow}
+                            aria-hidden="true"
+                          >
+                            <span>{locale === "ar" ? "←" : "→"}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
                 </article>
               );
             })}
@@ -188,13 +236,22 @@ export function ServicesSection() {
                   type="button"
                   aria-label={`${locale === "ar" ? "الخدمة" : "Service"} ${index + 1}`}
                   aria-current={activeSlide === index ? "true" : undefined}
-                  onClick={() =>
-                    carouselRef.current?.children[index]?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "nearest",
-                      inline: "center",
-                    })
-                  }
+                  onClick={() => {
+                    const viewport = carouselRef.current;
+                    const card = viewport?.children[index];
+                    if (!viewport || !(card instanceof HTMLElement)) return;
+                    const behavior = window.matchMedia(
+                      "(prefers-reduced-motion: reduce)",
+                    ).matches
+                      ? "auto"
+                      : "smooth";
+                    scrollToInlineStart(
+                      viewport,
+                      card,
+                      locale === "ar",
+                      behavior,
+                    );
+                  }}
                 />
               ))}
             </div>

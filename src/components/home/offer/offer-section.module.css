@@ -14,7 +14,8 @@
   min-width: 0;
 }
 .eyebrow {
-  display: inline-flex;
+  display: block;
+  width: fit-content;
   min-height: 40px;
   align-items: center;
   border-radius: 999px;
@@ -134,16 +135,6 @@
   padding: 44px 64px;
   background: #2a1847;
 }
-.offerBody::before {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: -19px;
-  inset-inline-start: 0;
-  inset-block-end: -19px;
-  width: 38px;
-  border-inline-end: 2px dashed color-mix(in srgb, #fff6ee 55%, transparent);
-  content: "";
-}
 .offerDeal {
   position: relative;
   z-index: 1;
@@ -223,6 +214,8 @@
 }
 .claimButton {
   min-width: 178px;
+  width: fit-content;
+  display: block;
 }
 .buttonArrow {
   font-size: 20px;
@@ -313,9 +306,11 @@
   font-size: 32px;
   letter-spacing: 0;
   line-height: 1.6;
+  text-align: start;
 }
 [data-locale="ar"] .offerDescription {
   line-height: 1.8;
+  text-align: start;
 }
 [data-locale="ar"] .countdown {
   direction: rtl;
@@ -329,7 +324,6 @@
 }
 
 @media (max-width: 767px) {
-
   .offerSection {
     padding-block: 74px;
   }

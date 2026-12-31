@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useSitePreferences } from "@/components/providers/site-preferences";
 import { useEntered } from "@/components/home/shared/use-entered";
-import { useHorizontalDrag } from "@/components/home/shared/use-horizontal-drag";
+import { useHorizontalDrag } from "@/hooks/use-horizontal-drag";
 import styles from "./reviews-section.module.css";
 
 const copy = {
@@ -34,7 +34,7 @@ export function ReviewsSection() {
   const { locale } = useSitePreferences();
   const t = copy[locale];
   const { ref, entered } = useEntered();
-  const drag = useHorizontalDrag(locale);
+  const { dragHandlers, isDragging } = useHorizontalDrag(locale === "ar");
   const [active, setActive] = useState(0);
   return (
     <section id="reviews" ref={ref} className={`${styles.section} ${entered ? styles.entered : ""}`} data-locale={locale} aria-labelledby="reviews-title">
@@ -50,10 +50,22 @@ export function ReviewsSection() {
             <blockquote lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>{quote}</blockquote><strong>{name}</strong><small>{t.since} {year}</small>
           </article>)}
         </div>
-        <div id="reviews-track" className={styles.mobileTrack} dir={locale === "ar" ? "rtl" : "ltr"} onPointerDown={drag.onPointerDown} onPointerMove={drag.onPointerMove} onPointerUp={drag.onPointerUp} onPointerCancel={drag.onPointerCancel} onLostPointerCapture={drag.onLostPointerCapture} onClickCapture={drag.onClickCapture} onScroll={(event) => { const card = event.currentTarget.firstElementChild as HTMLElement | null; if (card) setActive(Math.min(t.quotes.length - 1, Math.round(Math.abs(event.currentTarget.scrollLeft) / (card.offsetWidth + 16)))); }}>
+        <div id="reviews-track" className={styles.mobileTrack + (isDragging ? " " + styles.dragging : "")} dir={locale === "ar" ? "rtl" : "ltr"} {...dragHandlers} onScroll={(event) => {
+          const viewport = event.currentTarget;
+          const bounds = viewport.getBoundingClientRect();
+          const center = (bounds.left + bounds.right) / 2;
+          let nearest = 0;
+          let distance = Infinity;
+          Array.from(viewport.children).forEach((card, index) => {
+            const rect = card.getBoundingClientRect();
+            const offset = Math.abs((rect.left + rect.right) / 2 - center);
+            if (offset < distance) { distance = offset; nearest = index; }
+          });
+          setActive(nearest);
+        }}>
           {t.quotes.map(([quote, name, year], i) => <article key={name} className={`${styles.card} ${styles.mobileCard}`} style={{ "--rotation": `${rotations[i]}deg` } as React.CSSProperties}><span className={styles.tape} aria-hidden="true" /><span className={styles.stars} aria-label="5 stars">★★★★★</span><blockquote lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>{quote}</blockquote><strong>{name}</strong><small>{t.since} {year}</small></article>)}
         </div>
-        <div className={styles.dots} aria-label={locale === "ar" ? "شرائح التقييمات" : "Review slides"}>{t.quotes.map(([name], i) => <button key={name} type="button" aria-label={`${locale === "ar" ? "التقييم" : "Review"} ${i + 1}`} aria-current={active === i ? "true" : undefined} className={active === i ? styles.dotActive : ""} onClick={() => document.getElementById("reviews-track")?.children[i]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })} />)}</div>
+        <div className={styles.dots} aria-label={locale === "ar" ? "شرائح التقييمات" : "Review slides"}>{t.quotes.map(([name], i) => <button key={name} type="button" aria-label={`${locale === "ar" ? "التقييم" : "Review"} ${i + 1}`} aria-current={active === i ? "true" : undefined} className={active === i ? styles.dotActive : ""} onClick={() => document.getElementById("reviews-track")?.children[i]?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "center" })} />)}</div>
       </div>
     </section>
   );

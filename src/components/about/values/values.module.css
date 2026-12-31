@@ -1,0 +1,65 @@
+.section {
+  --glass: rgb(255 255 255 / 62%);
+  --stroke: rgb(255 255 255 / 95%);
+  --shadow: 0 20px 50px -10px rgb(89 33 115 / 12%);
+  background: var(--c2-bg-surface);
+  padding: 120px clamp(20px, 5.56vw, 80px);
+}
+:global([data-theme="dark"]) .section {
+  --glass: rgb(255 255 255 / 6%);
+  --stroke: rgb(255 255 255 / 14%);
+  --shadow: 0 20px 50px -10px rgb(20 5 51 / 18%);
+}
+.stage { max-width: 1280px; margin-inline: auto; }
+.header { margin-block-end: 56px; }
+.header p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--c2-accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .14em;
+}
+.header p span { width: 8px; height: 8px; border-radius: 50%; background: var(--c2-accent-pink); }
+.header h2 { margin: 0; font-size: 48px; line-height: .98; font-weight: 900; letter-spacing: -.02em; }
+.header h2 span { color: var(--c2-accent-pink); }
+.section[dir="rtl"] .header p { letter-spacing: 0; line-height: 1.5; }
+.section[dir="rtl"] .header h2 { font-size: 46px; line-height: 1.18; letter-spacing: 0; }
+.rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--stroke);
+  border-radius: 28px;
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow);
+}
+.cardTop { display: flex; justify-content: space-between; align-items: center; }
+.icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--c2-accent-pink); }
+.index { color: var(--c2-border-strong); font-size: 28px; line-height: 1; font-weight: 900; }
+.card h3 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; }
+.card p { margin: 0; color: var(--c2-text-secondary); font-size: 15px; line-height: 1.6; }
+.section[dir="rtl"] .card h3 { font-size: 19px; }
+.section[dir="rtl"] .card p { line-height: 1.75; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section { padding: 80px clamp(40px, 5vw, 64px); }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .section { padding: 64px 20px; }
+  .header { margin-block-end: 28px; }
+  .header p { font-size: 12px; }
+  .header h2 { font-size: 30px; line-height: 1.02; }
+  .section[dir="rtl"] .header h2 { font-size: 29px; line-height: 1.25; }
+  .rail { display: flex; overflow-x: auto; gap: 14px; padding-block: 4px 24px; scroll-snap-type: x proximity; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .card { flex: 0 0 min(276px, 100%); padding: 22px; scroll-snap-align: start; }
+  .card h3 { font-size: 18px; }
+  .section[dir="rtl"] .card h3 { font-size: 17px; }
+}

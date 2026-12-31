@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useSitePreferences } from "@/components/providers/site-preferences";
-import { requestAuth } from "@/components/navigation/auth-events";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import styles from "./global-cta.module.css";
 
 const copy = {
@@ -12,10 +12,12 @@ const copy = {
 } as const;
 
 export function GlobalCTA() {
+  const pathname = usePathname();
   const { locale } = useSitePreferences();
+  if (pathname === "/login" || pathname === "/join" || pathname === "/forgot-password") return null;
   const t = copy[locale];
   return <section className={styles.section} data-locale={locale} aria-labelledby="global-cta-title"><div className={styles.panel}>
-    <div className={styles.copy}><h2 id="global-cta-title">{t.title}</h2><p>{t.description}</p><div className={styles.actions}><Button variant="dark" onClick={() => requestAuth("signup")}>{t.join}<span aria-hidden="true">→</span></Button><Button variant="secondary" onClick={() => requestAuth("signup")}>{t.book}</Button></div></div>
+    <div className={styles.copy}><h2 id="global-cta-title">{t.title}</h2><p>{t.description}</p><div className={styles.actions}><Link className="c2-button button--dark" href="/join">{t.join}<span className={styles.arrow} aria-hidden="true">{locale === "ar" ? "←" : "→"}</span></Link><Link className="c2-button button--secondary" href="/join">{t.book}</Link></div></div>
     <div className={styles.art} aria-hidden="true"><Image src="/images/global/final-cta/kettlebell.png" alt="" fill sizes="(max-width: 767px) 30vw, 22vw" className={styles.kettlebell} /><Image src="/images/global/final-cta/boxing-glove.png" alt="" fill sizes="(max-width: 767px) 45vw, 34vw" className={styles.glove} /><div className={styles.burst}>{t.badge}</div></div>
   </div></section>;
 }

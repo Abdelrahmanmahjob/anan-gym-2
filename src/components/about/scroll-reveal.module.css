@@ -1,0 +1,81 @@
+.scope { --reveal-duration: 760ms; }
+
+.scope :global([data-reveal]) {
+  --reveal-x: 0px;
+  --reveal-y: 22px;
+  --reveal-scale: 1;
+  --reveal-delay: 0ms;
+}
+.scope :global([data-reveal="photo-main"]) {
+  --reveal-x: -24px;
+  --reveal-y: 14px;
+  --reveal-scale: .96;
+}
+.scope :global([data-reveal="photo-secondary"]) {
+  --reveal-x: 24px;
+  --reveal-y: 20px;
+  --reveal-scale: .96;
+  --reveal-delay: 170ms;
+}
+.scope :global([data-reveal="ring"]) {
+  --reveal-y: 0px;
+  --reveal-scale: .75;
+  --reveal-delay: 240ms;
+}
+.scope :global([data-reveal="badge"]) { --reveal-delay: 320ms; }
+.scope :global([data-reveal="eyebrow"]) { --reveal-delay: 80ms; }
+.scope :global([data-reveal="heading"]) { --reveal-delay: 170ms; }
+.scope :global([data-reveal="body"]) { --reveal-delay: 260ms; }
+.scope :global([data-reveal="stat"]), .scope :global([data-reveal="card"]) {
+  --reveal-delay: calc(var(--reveal-index, 0) * 100ms);
+}
+.scope :global([data-reveal="banner-image"]) {
+  --reveal-y: 0px;
+  --reveal-scale: 1.06;
+}
+.scope :global([data-reveal="play"]) {
+  --reveal-y: 0px;
+  --reveal-scale: .82;
+  --reveal-delay: 360ms;
+}
+.scope :global([data-reveal-ready]:not([data-reveal-visible])) {
+  opacity: 0;
+  translate: var(--reveal-x) var(--reveal-y);
+  scale: var(--reveal-scale);
+}
+.scope :global([data-reveal-ready][data-reveal-visible]) {
+  animation: section-reveal var(--reveal-duration) cubic-bezier(.2,.75,.2,1) var(--reveal-delay) both;
+}
+.scope:focus-within :global([data-reveal-ready]:focus-within) {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  animation: none;
+}
+@keyframes section-reveal {
+  from { opacity: 0; translate: var(--reveal-x) var(--reveal-y); scale: var(--reveal-scale); }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@media (max-width: 767px) {
+  .scope { --reveal-duration: 620ms; }
+  .scope :global([data-reveal="photo-main"]),
+  .scope :global([data-reveal="photo-secondary"]) { --reveal-x: 0px; --reveal-y: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scope :global([data-reveal-ready]) {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    animation: none;
+  }
+}
+
+.scope[data-reveal-sequence="collage"] :global([data-reveal="eyebrow"]) { --reveal-delay: 440ms; }
+.scope[data-reveal-sequence="collage"] :global([data-reveal="heading"]) { --reveal-delay: 560ms; }
+.scope[data-reveal-sequence="collage"] :global([data-reveal="body"]) { --reveal-delay: 680ms; }
+.scope[data-reveal-sequence="collage"] :global([data-reveal="stat"]) {
+  --reveal-delay: calc(800ms + var(--reveal-index, 0) * 90ms);
+}
+.scope[data-reveal-sequence="experience"] :global([data-reveal="heading"]) { --reveal-delay: 420ms; }
+.scope[data-reveal-sequence="experience"] :global([data-reveal="body"]) { --reveal-delay: 540ms; }
+.scope[data-reveal-sequence="experience"] :global([data-reveal="play"]) { --reveal-delay: 300ms; }
